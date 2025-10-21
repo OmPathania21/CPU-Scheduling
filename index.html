@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Round Robin 3D Simulator</title>
+    <link rel="stylesheet" href="./styles.css" />
+
+    <!-- Import map for Three.js and addons -->
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <h2>Round Robin Model</h2>
+
+        <!-- Instructions -->
+        <div style="color: var(--muted); font-size: 13px; margin-bottom: 10px;">
+          Enter process details below and click "Add" to include them in the simulation.
+        </div>
+
+        <!-- New: Add process input row -->
+        <div class="row add-process">
+          <label for="pidInput" style="display:none;">PID</label>
+          <input id="pidInput" type="text" placeholder="PID" aria-label="Process ID" style="width: 40px;" />
+          <label for="btInput" style="display:none;">Burst Time</label>
+          <input id="btInput" type="number" min="1" placeholder="BT" aria-label="Burst Time" style="width: 50px;" />
+          <label for="atInput" style="display:none;">Arrival Time</label>
+          <input id="atInput" type="number" min="0" placeholder="AT" aria-label="Arrival Time" style="width: 50px;" />
+          <button id="addProcessBtn">Add</button>
+        </div>
+        <!-- Error message area -->
+        <div id="inputError" style="color:#f87171; font-size:12px; min-height:18px; margin-bottom:4px;"></div>
+
+        <label class="row">
+          <span>Time Quantum</span>
+          <input id="quantumInput" type="number" min="1" step="1" value="3" />
+        </label>
+
+        <div class="row" style="margin-bottom: 10px;">
+          <label for="algoSelect" style="font-weight: 500;">Algorithm</label>
+          <select id="algoSelect" style="padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text);">
+            <option value="rr">Round Robin</option>
+            <option value="fcfs">FCFS</option>
+          </select>
+        </div>
+
+        <div class="row buttons">
+          <button id="startBtn">Start</button>
+          <button id="resetBtn" class="muted">Reset</button>
+        </div>
+
+        <div class="meta">
+          <div>Current Time: <span id="currentTime">0</span></div>
+          <div>Quantum: <span id="quantumDisplay">3</span></div>
+        </div>
+
+        <h3>Process list</h3>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>PID</th><th>BT</th><th>AT</th><th>RT</th><th>WT</th>
+            </tr>
+          </thead>
+          <tbody id="processTableBody"></tbody>
+        </table>
+
+        <h3>Ready queue</h3>
+        <div id="readyQueue" class="chips"></div>
+
+        <h3>CPU</h3>
+        <div id="cpuDisplay" class="cpuBadge">Idle</div>
+
+        <h3>History log</h3>
+        <ul id="historyList" class="log"></ul>
+
+        <h3>Final stats</h3>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>PID</th><th>CT</th><th>TAT</th><th>WT</th>
+            </tr>
+          </thead>
+          <tbody id="statsTableBody"></tbody>
+          <tfoot>
+            <tr>
+              <td>Avg</td>
+              <td>-</td>
+              <td id="avgTAT">-</td>
+              <td id="avgWT">-</td>
+            </tr>
+          </tfoot>
+        </table>
+      </aside>
+
+      <main class="stage">
+        <div id="canvas3d" class="threeRoot"></div>
+        <div id="label3d" class="labelRoot"></div>
+      </main>
+    </div>
+
+    <!-- App entry (module) -->
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
